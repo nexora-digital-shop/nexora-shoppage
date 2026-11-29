@@ -333,8 +333,10 @@ if (migrationSql.freePlan) {
       !publicGetter.includes("returns table") ||
       publicGetter.includes("owner_user_id") ||
       publicGetter.includes("edit_count") ||
+      !publicGetter.includes("join public.stores as s") ||
+      !publicGetter.includes("s.status = 'active'") ||
       !freePlan.includes("grant execute on function public.get_public_product_page(text) to anon, authenticated")) {
-    errors.push("migration 006: page slug must remain stable and the public getter must expose only storefront fields");
+    errors.push("migration 006: page slug must remain stable; public reads must expose only storefront fields from published pages in active stores");
   }
 }
 
