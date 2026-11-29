@@ -84,8 +84,10 @@ as $$
     p.order_url,
     p.button_label
   from public.product_pages as p
+  join public.stores as s on s.id = p.store_id
   where p.slug = pg_catalog.lower(pg_catalog.btrim(coalesce(p_slug, '')))
     and p.status = 'published'
+    and s.status = 'active'
   limit 1;
 $$;
 
