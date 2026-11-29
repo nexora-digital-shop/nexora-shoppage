@@ -13,7 +13,7 @@ If safely applied after confirming migrations 001–005, it will:
 - Allow at most two successful update RPC calls. The update is conditional on `edit_count < 2` and increments the counter in the same database statement, so concurrent saves cannot exceed the limit.
 - Leave the page published after the second edit; the update function does not change its slug, owner, store or publication status.
 - Revoke direct browser insert, update and delete privileges. Authenticated owners can read only their own row through RLS.
-- Provide a narrow public read RPC that returns storefront fields but omits owner ID, store ID and edit counter.
+- Provide a narrow public read RPC that returns storefront fields but omits owner ID, store ID and edit counter; it only returns a published page when its parent store is `active` (draft, paused or suspended stores remain hidden).
 - Require HTTPS for optional image and order/contact URLs.
 - Accept the 18 page-content language codes already offered by the ShopPage prototype: Indonesian, English, Korean, Japanese, Chinese, Spanish, French, German, Portuguese, Arabic, Hindi, Thai, Vietnamese, Malay, Italian, Dutch, Russian and Turkish.
 
@@ -37,7 +37,7 @@ A separate source-level verification against the fetched migration and checker f
 
 - Migration 006 is committed to GitHub but has **not** been applied to Supabase.
 - Migrations 004 and 005 also remain pending unless the live Supabase migration history proves otherwise.
-- No live database test has been run for RPC permissions, two-account isolation, duplicate page creation, concurrent edits, or the third-edit rejection.
+- No live database test has been run for RPC permissions, two-account isolation, duplicate page creation, concurrent edits, the third-edit rejection, or visibility gating for draft/paused/suspended stores.
 - `shoppage.html` is still a browser-only builder and is not connected to Supabase Auth or these RPCs.
 - The preview-before-save interaction is a required frontend behavior; the migration cannot prove a user saw the preview. The UI must call the create/update RPC only after explicit confirmation.
 - The 18 page-content language choices are not a claim that all interface translations are professionally reviewed. The seller portal and marketplace UI currently have four draft interface locales; native-speaker review is outstanding.
