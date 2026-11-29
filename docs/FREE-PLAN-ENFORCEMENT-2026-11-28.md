@@ -29,9 +29,9 @@ Updated `scripts/check-marketplace.mjs` to inspect migration 006 for:
 - Atomic edit-count increment and the `edit_count < 2` guard.
 - Stable page slug and a public RPC that does not expose private ownership or quota fields.
 
-The workflow already watches `supabase/migrations/**` and the checker file on pushes and pull requests, so these changes should trigger CI. The latest run for these new commits has not yet been verified in this checkpoint.
+The workflow watches `supabase/migrations/**` and the checker file on pushes and pull requests. After adding the active-store visibility guard and its static assertion, GitHub Actions run [#43](https://github.com/nexora-digital-shop/nexora-shoppage/actions/runs/46270332928) completed successfully on 2026-11-29. Its logs confirm the source/localization/database guardrail check and the Playwright Chromium smoke tests both passed. The browser tests use a local static server and do not connect to Supabase.
 
-A separate source-level verification against the fetched migration and checker files evaluated 15 quota-specific assertions; all 15 passed. This verifies the expected SQL patterns and checker coverage only. It is not a PostgreSQL execution, full Node checker run, or GitHub Actions result.
+A separate source-level review evaluated 15 quota-specific assertions; all 15 passed. That review checks expected SQL patterns only. Neither the source review nor the browser smoke tests execute migration 006 against PostgreSQL or prove live Supabase permissions.
 
 ## Not completed / release blockers
 
@@ -39,6 +39,7 @@ A separate source-level verification against the fetched migration and checker f
 - Migrations 004 and 005 also remain pending unless the live Supabase migration history proves otherwise.
 - No live database test has been run for RPC permissions, two-account isolation, duplicate page creation, concurrent edits, the third-edit rejection, or visibility gating for draft/paused/suspended stores.
 - `shoppage.html` is still a browser-only builder and is not connected to Supabase Auth or these RPCs.
+- Store creation always starts in `draft`; there is currently no seller/admin interface to activate a store. A reviewed manual/admin activation path is required for the first public release. The public product-page RPC now keeps pages hidden until the parent store is `active`.
 - The preview-before-save interaction is a required frontend behavior; the migration cannot prove a user saw the preview. The UI must call the create/update RPC only after explicit confirmation.
 - The 18 page-content language choices are not a claim that all interface translations are professionally reviewed. The seller portal and marketplace UI currently have four draft interface locales; native-speaker review is outstanding.
 - The existing `stores.owner_user_id` foreign key uses `ON DELETE RESTRICT`; account deletion is not currently implemented. A privacy-safe deletion/retention workflow must be designed before production.
