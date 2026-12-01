@@ -56,7 +56,7 @@ const languages=[
 ];
 const $=id=>document.getElementById(id), lang=$('lang');
 languages.forEach((l,i)=>{const o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(!i)o.selected=true;lang.append(o)});
-function safeUrl(v){try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function safeUrl(v){try{const u=new URL(v);return u.protocol==='https:'?u.href:''}catch{return ''}}
 function update(){const l=languages.find(x=>x[0]===lang.value)||languages[0],rtl=l[0]==='ar';document.documentElement.lang=l[0];document.documentElement.dir=rtl?'rtl':'ltr';
 const labels=[...document.querySelectorAll('.field label')];const keys=['','brand','name','desc','','image','order','cta'];const map={brand:3,name:4,desc:5,image:7,order:8,cta:9};labels.forEach(label=>{const id=label.htmlFor;if(map[id]!==undefined)label.textContent=l[map[id]]});
 $('preview').dir=rtl?'rtl':'ltr';const image=safeUrl($('image').value);const title=$('name').value||l[4],brand=$('brand').value||l[3],desc=$('desc').value,price=$('price').value,currency=$('currency').value,cta=$('cta').value||l[10],order=safeUrl($('order').value);
