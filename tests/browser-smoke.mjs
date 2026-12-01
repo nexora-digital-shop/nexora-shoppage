@@ -78,6 +78,18 @@ try {
   );
   assert.equal(sellerPortalOverflows, false, "Seller portal must not overflow horizontally at 390px");
 
+  // ShopPage: reject insecure HTTP image and order/contact URLs, accept HTTPS.
+  await page.goto(`${baseUrl}/shoppage.html`, { waitUntil: "load" });
+  await page.locator("#image").fill("http://example.com/product.jpg");
+  await page.locator("#order").fill("http://example.com/order");
+  assert.equal(await page.locator("#preview img").count(), 0);
+  assert.equal(await page.locator("#preview .buy").getAttribute("href"), null);
+
+  await page.locator("#image").fill("https://example.com/product.jpg");
+  await page.locator("#order").fill("https://example.com/order");
+  assert.equal(await page.locator("#preview img").count(), 1);
+  assert.equal(await page.locator("#preview .buy").getAttribute("href"), "https://example.com/order");
+
   // Storefront: a cart can be explored, but order handoff remains disabled without a verified seller number.
   await page.goto(`${baseUrl}/storefront-demo.html`, { waitUntil: "load" });
   assert.equal(await page.locator("#sendOrder").isDisabled(), true);
@@ -92,7 +104,7 @@ try {
   assert.equal(storefrontOverflows, false, "Storefront must not overflow horizontally at 390px");
 
   assert.deepEqual(pageErrors, [], "No uncaught browser JavaScript errors should occur");
-  console.log("NEXORA browser smoke tests passed: marketplace language/search/filter, seller portal Korean/Japanese switching, storefront cart safety, and 390px mobile overflow.");
+  console.log("NEXORA browser smoke tests passed: marketplace language/search/filter, seller portal Korean/Japanese switching, ShopPage HTTPS-only URL validation, storefront cart safety, and 390px mobile overflow.");
 } finally {
   await browser.close();
 }
