@@ -334,6 +334,11 @@ if (migrationSql.freePlan) {
       !/edit_count = p\.edit_count \+ 1/.test(updateFunction)) {
     errors.push("migration 006: authenticated owner RPCs must create one page and atomically consume no more than two successful edits");
   }
+  const imageUrlCredentialGuardCount = (freePlan.match(/v_image_url ~ '\^https:\/\/\[\^\/?#\]\*@'/g) || []).length;
+  const orderUrlCredentialGuardCount = (freePlan.match(/v_order_url ~ '\^https:\/\/\[\^\/?#\]\*@'/g) || []).length;
+  if (imageUrlCredentialGuardCount !== 2 || orderUrlCredentialGuardCount !== 2) {
+    errors.push("migration 006: create and update RPCs must reject embedded URL credentials for image and contact destinations");
+  }
   if (/\bslug\s*=/.test(updateFunction) ||
       !publicGetter.includes("returns table") ||
       publicGetter.includes("owner_user_id") ||
