@@ -22,7 +22,8 @@ for (const file of files) {
 }
 
 const shopPageSource = readFileSync(resolve(root, "shoppage.html"), "utf8");
-if (!shopPageSource.includes("return u.protocol==='https:'?u.href:''") ||
+if (!shopPageSource.includes("return u.protocol==='https:'&&u.hostname&&!u.username&&!u.password?u.href:''") ||
+    shopPageSource.includes("return u.protocol==='https:'?u.href:''") ||
     shopPageSource.includes("['http:','https:'].includes(u.protocol)")) {
   errors.push("shoppage.html: product image and order/contact links must require HTTPS");
 }
