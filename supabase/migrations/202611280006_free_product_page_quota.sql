@@ -1,7 +1,7 @@
 -- NEXORA migration 006: enforce the Free product-page allowance in PostgreSQL
 -- Prepared 2026-11-28. This migration is committed for review; it is NOT applied to Supabase.
--- Updated 2026-12-09: create/update RPCs require a DNS-style hostname, optional 1-5 digit port, no whitespace, and no embedded credentials.
--- IPv6 literals are intentionally unsupported in this MVP; add only with dedicated parser tests.
+-- Updated 2026-12-09: DNS-style hostname required; optional 1-5 digit port; no whitespace or embedded credentials.
+-- IPv6 literals are intentionally unsupported in this MVP.
 -- Apply only after verifying migrations 001-005 in the live migration history.
 --
 -- The initial product-page save creates the one lifetime page (edit_count = 0).
