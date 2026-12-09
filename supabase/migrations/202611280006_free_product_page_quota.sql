@@ -1,7 +1,7 @@
 -- NEXORA migration 006: enforce the Free product-page allowance in PostgreSQL
 -- Prepared 2026-11-28. This migration is committed for review; it is NOT applied to Supabase.
 -- Updated 2026-12-09: create/update RPCs require a DNS-style hostname, optional 1-5 digit port, no whitespace, and no embedded credentials.
--- IPv6 literals are intentionally unsupported in this MVP; add them only with dedicated inet/parser tests.
+-- IPv6 literals are intentionally unsupported in this MVP; add only with dedicated parser tests.
 -- Apply only after verifying migrations 001-005 in the live migration history.
 --
 -- The initial product-page save creates the one lifetime page (edit_count = 0).
@@ -177,14 +177,14 @@ begin
   end if;
 
   if v_image_url is not null and (
-    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_image_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Product image URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
   end if;
 
   if v_order_url is not null and (
-    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_order_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Order/contact URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
@@ -491,7 +491,7 @@ begin
   end if;
 
   if v_image_url is not null and (
-    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_image_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Product image URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
@@ -765,7 +765,7 @@ begin
   end if;
 
   if v_order_url is not null and (
-    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_order_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Order/contact URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
@@ -954,7 +954,7 @@ begin
   end if;
 
   if v_image_url is not null and (
-    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_image_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Product image URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
@@ -1188,7 +1188,7 @@ commit;
   end if;
 
   if v_order_url is not null and (
-    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_order_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Order/contact URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
@@ -1299,7 +1299,7 @@ begin
   end if;
 
   if v_image_url is not null and (
-    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_image_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Product image URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
@@ -1566,14 +1566,14 @@ begin
   end if;
 
   if v_image_url is not null and (
-    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_image_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_image_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Product image URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
   end if;
 
   if v_order_url is not null and (
-    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_order_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Order/contact URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
@@ -1800,7 +1800,7 @@ commit;
   end if;
 
   if v_order_url is not null and (
-    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
+    v_order_url !~ '^https://[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?([.][A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*(:[0-9]{1,5})?([/?#][^[:space:]]*)?
     or v_order_url ~ '^https://[^/?#]*@'
   ) then
     raise exception 'Order/contact URL must use HTTPS and must not contain embedded credentials' using errcode = '22023';
