@@ -85,6 +85,12 @@ try {
   assert.equal(await page.locator("#preview img").count(), 0);
   assert.equal(await page.locator("#preview .buy").getAttribute("href"), null);
 
+  // HTTPS URLs containing embedded credentials are also rejected.
+  await page.locator("#image").fill("https://seller:secret@example.com/product.jpg");
+  await page.locator("#order").fill("https://seller:secret@example.com/order");
+  assert.equal(await page.locator("#preview img").count(), 0);
+  assert.equal(await page.locator("#preview .buy").getAttribute("href"), null);
+
   await page.locator("#image").fill("https://example.com/product.jpg");
   await page.locator("#order").fill("https://example.com/order");
   assert.equal(await page.locator("#preview img").count(), 1);
